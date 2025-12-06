@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_USER=genbi_user
+      - POSTGRES_PASSWORD=genbi_pass
+      - POSTGRES_DB=genbi_db
+    ports:
+      - "5433:5432"
+
+volumes:
+  postgres_data:
